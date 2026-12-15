@@ -1,8 +1,9 @@
 from datetime import datetime
 from sqlalchemy import String, Boolean, DateTime, func
 from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import relationship 
 
-from app.infrastructure.database import Base  # ajuste se seu Base estiver em outro arquivo
+from app.infrastructure.database import Base
 
 
 class Unidade(Base):
@@ -25,3 +26,10 @@ class Unidade(Base):
 
     def __repr__(self) -> str:
         return f"<Unidade {self.id} - {self.nome}>"
+
+    # Todos os pedidos feitos nesta unidade (loja)
+    pedidos = relationship("Pedido", back_populates="unidade")
+    
+    # Estoque de cada produto nesta loja
+    estoques = relationship("Estoque", back_populates="unidade")
+

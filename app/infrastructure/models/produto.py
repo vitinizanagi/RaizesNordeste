@@ -3,6 +3,7 @@ from datetime import datetime
 from decimal import Decimal
 from sqlalchemy import String, Text, Numeric, Boolean, DateTime, Enum, CheckConstraint, func
 from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import relationship  
 
 from app.infrastructure.database import Base
 
@@ -35,3 +36,6 @@ class Produto(Base):
 
     def __repr__(self) -> str:
         return f"<Produto {self.id} - {self.nome}>"
+
+    # Estoque deste produto em cada loja
+    estoques = relationship("Estoque", back_populates="produto")
